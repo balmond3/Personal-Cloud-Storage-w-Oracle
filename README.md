@@ -7,44 +7,68 @@ A hands-on cloud engineering lab built on **Oracle Cloud Infrastructure (OCI)** 
 ## Architecture Overview
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#161b22',
+    'primaryTextColor': '#f0f6fc',
+    'primaryBorderColor': '#30363d',
+    'lineColor': '#8b949e',
+    'secondaryColor': '#0d1117',
+    'tertiaryColor': '#161b22',
+    'fontFamily': 'ui-sans-serif, system-ui, -apple-system, sans-serif'
+  }
+}}%%
 flowchart TB
-    Internet(("🌐 The Internet"))
+    Internet(["🌐 <b>The Internet</b>"])
 
-    subgraph VCN["OCI Virtual Cloud Network (10.0.0.0/16) — Cloud-Lab Compartment"]
+    subgraph VCN["<b>OCI Virtual Cloud Network (10.0.0.0/16)</b> — Cloud-Lab Compartment"]
         direction TB
-        IGW["Internet Gateway (IGW)"]
-        NAT["NAT Gateway (Planned)"]
 
-        subgraph PubSub["Public Subnet (10.0.0.0/24)"]
+        subgraph Gateways["<b>VCN Edge Gateways</b>"]
             direction LR
-            LB["OCI Flexible Load Balancer<br/>(Planned: HA Traffic)"]
-            Jump["Ubuntu Jump Host<br/>(10.0.0.54)"]
+            IGW["🚪 <b>Internet Gateway</b><br/>(IGW)"]
+            NAT["🔄 <b>NAT Gateway</b><br/>(Planned)"]
         end
 
-        subgraph PrivSub["Private App Subnet (10.0.2.0/24 — Planned)"]
+        subgraph PubSub["<b>Public Subnet (10.0.0.0/24)</b> — DMZ / Ingress Tier"]
             direction LR
-            Node1["App Node 1<br/>(Fault Domain 1)"]
-            Node2["App Node 2<br/>(Fault Domain 2)"]
+            LB["⚖️ <b>OCI Load Balancer</b><br/>Flexible 10 Mbps (Planned)"]
+            Jump["🛡️ <b>Ubuntu Jump Host</b><br/>Bastion (10.0.0.54)"]
+        end
+
+        subgraph PrivSub["<b>Private App Subnet (10.0.2.0/24)</b> — Isolated Compute Tier (Planned)"]
+            direction LR
+            Node1["🖥️ <b>App Node 1</b><br/>Fault Domain 1"]
+            Node2["🖥️ <b>App Node 2</b><br/>Fault Domain 2"]
         end
     end
 
-    Internet <--> IGW
-    IGW -->|HTTPS 443| LB
-    IGW -->|SSH 22| Jump
-    LB -->|HTTP 80| Node1
-    LB -->|HTTP 80| Node2
-    Jump -.->|Admin SSH 22| Node1
-    Jump -.->|Admin SSH 22| Node2
-    PrivSub -->|Outbound Updates| NAT
-    NAT --> Internet
+    Internet <==>|"Inbound / Outbound"| IGW
+    IGW -->|"HTTPS 443"| LB
+    IGW -->|"SSH 22"| Jump
 
-    classDef public fill:#e8f4fd,stroke:#1d70b8,stroke-width:2px,color:#0b0c0c
-    classDef private fill:#fef3e7,stroke:#d47015,stroke-width:2px,color:#0b0c0c
-    classDef gateway fill:#f3f2f1,stroke:#505a5f,stroke-width:1.5px,color:#0b0c0c
+    LB -->|"HTTP 80"| Node1
+    LB -->|"HTTP 80"| Node2
 
-    class LB,Jump public
-    class Node1,Node2 private
-    class IGW,NAT gateway
+    Jump -.->|"Admin SSH 22"| Node1
+    Jump -.->|"Admin SSH 22"| Node2
+
+    PrivSub -->|"Outbound Updates Only"| NAT
+    NAT ==>|"Egress Traffic"| Internet
+
+    style Internet fill:#1f6feb,stroke:#58a6ff,stroke-width:2px,color:#ffffff
+    style VCN fill:#0d1117,stroke:#30363d,stroke-width:2px,color:#c9d1d9
+    style Gateways fill:#161b22,stroke:#484f58,stroke-dasharray: 4 4,color:#c9d1d9
+    style PubSub fill:#0c2d6b,stroke:#388bfd,stroke-width:2px,color:#79c0ff
+    style PrivSub fill:#271708,stroke:#d29922,stroke-width:2px,color:#e3b341
+
+    style IGW fill:#21262d,stroke:#8b949e,stroke-width:1.5px,color:#f0f6fc
+    style NAT fill:#21262d,stroke:#8b949e,stroke-width:1.5px,color:#f0f6fc
+    style LB fill:#1158c7,stroke:#58a6ff,stroke-width:2px,color:#ffffff
+    style Jump fill:#1158c7,stroke:#58a6ff,stroke-width:2px,color:#ffffff
+    style Node1 fill:#9e6a03,stroke:#e3b341,stroke-width:2px,color:#ffffff
+    style Node2 fill:#9e6a03,stroke:#e3b341,stroke-width:2px,color:#ffffff
 ```
 
 ---
