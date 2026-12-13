@@ -7,55 +7,43 @@ A hands-on cloud engineering lab built on **Oracle Cloud Infrastructure (OCI)** 
 ## Architecture Overview
 
 ```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#161b22',
-    'primaryTextColor': '#f0f6fc',
-    'primaryBorderColor': '#30363d',
-    'lineColor': '#8b949e',
-    'secondaryColor': '#0d1117',
-    'tertiaryColor': '#161b22',
-    'fontFamily': 'ui-sans-serif, system-ui, -apple-system, sans-serif'
-  }
-}}%%
 flowchart TB
     Internet(["The Internet"])
 
-    subgraph VCN["OCI Virtual Cloud Network (10.0.0.0/16) - Cloud-Lab"]
+    subgraph VCN["&nbsp;OCI Virtual Cloud Network (10.0.0.0/16) - Cloud-Lab&nbsp;"]
         direction TB
 
-        subgraph Gateways["Edge Gateways"]
+        subgraph Gateways["&nbsp;Edge Gateways&nbsp;"]
             direction LR
             IGW["Internet Gateway<br/>(IGW)"]
             NAT["NAT Gateway<br/>(Planned)"]
         end
 
-        subgraph PubSub["Public Subnet (10.0.0.0/24) - Ingress Tier"]
+        subgraph PubSub["&nbsp;Public Subnet (10.0.0.0/24) - Ingress Tier&nbsp;"]
             direction LR
             LB["OCI Load Balancer<br/>Flexible 10 Mbps (Planned)"]
             Jump["Ubuntu Jump Host<br/>Bastion (10.0.0.54)"]
         end
 
-        subgraph PrivSub["Private App Subnet (10.0.2.0/24) - Compute Tier (Planned)"]
+        subgraph PrivSub["&nbsp;Private App Subnet (10.0.2.0/24) - Compute Tier (Planned)&nbsp;"]
             direction LR
             Node1["App Node 1<br/>Fault Domain 1"]
             Node2["App Node 2<br/>Fault Domain 2"]
         end
     end
 
-    Internet <==>|"Inbound / Outbound "| IGW
-    IGW -->|"HTTPS 443 "| LB
-    IGW -->|"SSH 22 "| Jump
+    Internet <==>|"&nbsp;Inbound / Outbound&nbsp;"| IGW
+    IGW -->|"&nbsp;HTTPS 443&nbsp;"| LB
+    IGW -->|"&nbsp;SSH 22&nbsp;"| Jump
 
-    LB -->|"HTTP 80 "| Node1
-    LB -->|"HTTP 80 "| Node2
+    LB -->|"&nbsp;HTTP 80&nbsp;"| Node1
+    LB -->|"&nbsp;HTTP 80&nbsp;"| Node2
 
-    Jump -.->|"Admin SSH 22 "| Node1
-    Jump -.->|"Admin SSH 22 "| Node2
+    Jump -.->|"&nbsp;Admin SSH 22&nbsp;"| Node1
+    Jump -.->|"&nbsp;Admin SSH 22&nbsp;"| Node2
 
-    PrivSub -->|"Outbound Updates "| NAT
-    NAT ==>|"Egress Traffic "| Internet
+    PrivSub -->|"&nbsp;Outbound Updates&nbsp;"| NAT
+    NAT ==>|"&nbsp;Egress Traffic&nbsp;"| Internet
 
     style Internet fill:#1f6feb,stroke:#58a6ff,stroke-width:2px,color:#ffffff
     style VCN fill:#0d1117,stroke:#30363d,stroke-width:2px,color:#c9d1d9
