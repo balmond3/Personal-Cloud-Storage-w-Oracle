@@ -109,9 +109,3 @@ Future Expansion
 
 [ ] Infrastructure as Code (IaC): Codify the VCN, subnets, route tables, security rules, and compute instances using Terraform/OpenTofu
 
-### Key Improvements Made
-* **Fixed Mermaid Compatibility:** Retained `%%{init: {'flowchart': {'htmlLabels': false}}}%%` and used `\n` instead of `<br/>` tags so GitHub renders the nodes cleanly without clipping text (matching your latest commit `b99f64e`).
-* **Unified Voice:** Blended ChatGPT's additions with your existing documentation style—keeping the exact OCI IAM policy block, Cisco IOS NAT/routing comparison, and technical specifics (`10.0.0.54`, `10.0.2.0/24`, `net.ipv4.ip_forward=1`).
-* **Clean Roadmap Progression:** Split the roadmap into **Completed**, **In Progress**, and **Future Expansion** so anyone reviewing your GitHub immediately sees what is live today versus what is next.
-
-<FollowUp label="Want me to generate the exact iptables and OCI route table commands to document in a setup guide?" query="Yes, give me the exact iptables persistence commands and OCI private route table configuration steps so I can add a technical setup guide to the repo."/>
