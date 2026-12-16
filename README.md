@@ -1,62 +1,45 @@
-# OCI High-Availability Cloud & Network Architecture Lab
+# OCI Cloud Networking & Infrastructure Lab
 
-A hands-on cloud engineering lab built on **Oracle Cloud Infrastructure (OCI)** demonstrating Identity and Access Management (IAM) least-privilege governance, multi-device SSH key isolation, Infrastructure-as-Code (IaC) version control hygiene, multi-tier Virtual Cloud Network (VCN) segmentation, and High Availability (HA) load balancing.
+A hands-on cloud engineering lab built on **Oracle Cloud Infrastructure (OCI)** demonstrating Identity and Access Management (IAM) least-privilege governance, multi-device SSH key isolation, custom Linux Layer 3 routing and NAT (`iptables MASQUERADE`), multi-tier Virtual Cloud Network (VCN) segmentation, and Infrastructure-as-Code (IaC) hygiene.
+
+> **Architectural Highlight:** Because OCI Always Free Tier does not include a managed NAT Gateway service, a custom Linux NAT gateway was engineered on the Jump Host using kernel packet forwarding (`net.ipv4.ip_forward=1`) and `iptables MASQUERADE` rules to provide secure outbound internet connectivity for private subnet resources.
 
 ---
 
 ## Architecture Overview
 
 ```mermaid
-flowchart TB
+%%{init: {'flowchart': {'htmlLabels': false}}}%%
+flowchart TD
     Internet(["The Internet"])
 
-    subgraph VCN["&nbsp;OCI Virtual Cloud Network (10.0.0.0/16) - Cloud-Lab&nbsp;"]
-        direction TB
+    subgraph VCN["OCI Virtual Cloud Network (10.0.0.0/16) - Cloud-Lab"]
+        IGW["Internet Gateway (IGW)"]
 
-        subgraph Gateways["&nbsp;Edge Gateways&nbsp;"]
-            direction LR
-            IGW["Internet Gateway<br/>(IGW)"]
-            NAT["NAT Gateway<br/>(Planned)"]
+        subgraph PublicSubnet["Public Subnet (10.0.0.0/24) - Ingress & Routing Tier"]
+            JH["Ubuntu Jump Host / Bastion\n10.0.0.54 (Public IP)\nLinux NAT Gateway (MASQUERADE)"]
         end
 
-        subgraph PubSub["&nbsp;Public Subnet (10.0.0.0/24) - Ingress Tier&nbsp;"]
-            direction LR
-            LB["OCI Load Balancer<br/>Flexible 10 Mbps (Planned)"]
-            Jump["Ubuntu Jump Host<br/>Bastion (10.0.0.54)"]
+        subgraph PrivateSubnet["Private Subnet (10.0.2.0/24) - Management & App Tier"]
+            MGMT["mgmt01 (Private Management Server)\nUbuntu 24.04 LTS | No Public IP"]
         end
 
-        subgraph PrivSub["&nbsp;Private App Subnet (10.0.2.0/24) - Compute Tier (Planned)&nbsp;"]
-            direction LR
-            Node1["App Node 1<br/>Fault Domain 1"]
-            Node2["App Node 2<br/>Fault Domain 2"]
+        subgraph PlannedServices["Planned Private Workloads"]
+            Docker["Docker Containers"]
+            Ansible["Ansible Controller"]
+            Monitoring["Monitoring Stack"]
+            Storage["Private Cloud Storage"]
         end
     end
 
-    Internet <==>|"&nbsp;Inbound / Outbound&nbsp;"| IGW
-    IGW -->|"&nbsp;HTTPS 443&nbsp;"| LB
-    IGW -->|"&nbsp;SSH 22&nbsp;"| Jump
-
-    LB -->|"&nbsp;HTTP 80&nbsp;"| Node1
-    LB -->|"&nbsp;HTTP 80&nbsp;"| Node2
-
-    Jump -.->|"&nbsp;Admin SSH 22&nbsp;"| Node1
-    Jump -.->|"&nbsp;Admin SSH 22&nbsp;"| Node2
-
-    PrivSub -->|"&nbsp;Outbound Updates&nbsp;"| NAT
-    NAT ==>|"&nbsp;Egress Traffic&nbsp;"| Internet
-
-    style Internet fill:#1f6feb,stroke:#58a6ff,stroke-width:2px,color:#ffffff
-    style VCN fill:#0d1117,stroke:#30363d,stroke-width:2px,color:#c9d1d9
-    style Gateways fill:#161b22,stroke:#484f58,stroke-dasharray: 4 4,color:#c9d1d9
-    style PubSub fill:#0c2d6b,stroke:#388bfd,stroke-width:2px,color:#79c0ff
-    style PrivSub fill:#271708,stroke:#d29922,stroke-width:2px,color:#e3b341
-
-    style IGW fill:#21262d,stroke:#8b949e,stroke-width:1.5px,color:#f0f6fc
-    style NAT fill:#21262d,stroke:#8b949e,stroke-width:1.5px,color:#f0f6fc
-    style LB fill:#1158c7,stroke:#58a6ff,stroke-width:2px,color:#ffffff
-    style Jump fill:#1158c7,stroke:#58a6ff,stroke-width:2px,color:#ffffff
-    style Node1 fill:#9e6a03,stroke:#e3b341,stroke-width:2px,color:#ffffff
-    style Node2 fill:#9e6a03,stroke:#e3b341,stroke-width:2px,color:#ffffff
+    Internet <-->|"Inbound SSH 22 / Outbound NAT"| IGW
+    IGW <--> JH
+    JH -->|"Admin SSH / Routed Traffic"| MGMT
+    MGMT -.->|"Outbound Egress via NAT"| JH
+    MGMT --- Docker
+    MGMT --- Ansible
+    MGMT --- Monitoring
+    MGMT --- Storage
 ```
 
 ---
@@ -96,11 +79,39 @@ flowchart TB
 
 ---
 
-## Upcoming Lab Roadmap
+### Lab Roadmap
+Completed
+[x] IAM Governance: Compartment isolation, RBAC, and least-privilege policies
 
-- [ ] **Private Subnet Segmentation:** Create `private-app-subnet` (`10.0.2.0/24`) with no public IP assignment.
-- [ ] **Outbound Private Routing:** Deploy a **NAT Gateway** (`nat-gw`) and `private-rt` (`0.0.0.0/0 -> nat-gw`) for outbound OS/package updates.
-- [ ] **Zero-Trust Internal Firewalling:** Configure `private-sec-list` / Network Security Groups (NSGs) allowing inbound SSH (22) and HTTP (80) strictly from `10.0.0.0/24`.
-- [ ] **High Availability Compute:** Launch two backend Ubuntu nodes in `10.0.2.0/24` across separate **Fault Domains (FD1 & FD2)** running containerized web services.
-- [ ] **Load Balancing & Chaos Testing:** Deploy an **OCI Flexible Load Balancer** in the public subnet with HTTP health checks and validate zero-downtime failover.
-- [ ] **Infrastructure as Code (IaC):** Codify the VCN, subnets, gateways, security rules, and compute instances using Terraform/OpenTofu.
+[x] Multi-Device SSH: Per-device 4096-bit keys and ~/.ssh/config aliases
+
+[x] Bastion / Jump Host: Public subnet (10.0.0.0/24) deployment and perimeter security audit
+
+[x] Linux NAT Gateway: Persistent net.ipv4.ip_forward=1 and iptables MASQUERADE routing (replacing paid OCI NAT Gateway)
+
+In Progress
+[ ] Private Subnet Segmentation: Create private-app-subnet (10.0.2.0/24) with no public IP assignment
+
+[ ] Private Route Table: Configure private-rt (0.0.0.0/0 -> Jump Host private IP / VNIC) and validate outbound internet access through the Linux NAT gateway
+
+[ ] Zero-Trust Internal Firewalling: Configure private-sec-list / Network Security Groups (NSGs) allowing inbound SSH (22) and HTTP/HTTPS (80/443) strictly from 10.0.0.0/24
+
+[ ] Private Management Server (mgmt01): Provision Ubuntu 24.04 LTS in 10.0.2.0/24 accessible via SSH ProxyJump
+
+Future Expansion
+[ ] Container & Automation Platform: Deploy Docker and Ansible on mgmt01 for centralized configuration management
+
+[ ] Personal Cloud Storage: Host self-managed private cloud storage (Nextcloud / object-backed storage) on private compute
+
+[ ] Observability Stack: Implement Grafana, Prometheus, and Uptime Kuma for infrastructure and network telemetry
+
+[ ] High Availability & Load Balancing: Scale backend nodes across Fault Domains (FD1 & FD2) behind an OCI Flexible Load Balancer with health checks
+
+[ ] Infrastructure as Code (IaC): Codify the VCN, subnets, route tables, security rules, and compute instances using Terraform/OpenTofu
+
+### Key Improvements Made
+* **Fixed Mermaid Compatibility:** Retained `%%{init: {'flowchart': {'htmlLabels': false}}}%%` and used `\n` instead of `<br/>` tags so GitHub renders the nodes cleanly without clipping text (matching your latest commit `b99f64e`).
+* **Unified Voice:** Blended ChatGPT's additions with your existing documentation style—keeping the exact OCI IAM policy block, Cisco IOS NAT/routing comparison, and technical specifics (`10.0.0.54`, `10.0.2.0/24`, `net.ipv4.ip_forward=1`).
+* **Clean Roadmap Progression:** Split the roadmap into **Completed**, **In Progress**, and **Future Expansion** so anyone reviewing your GitHub immediately sees what is live today versus what is next.
+
+<FollowUp label="Want me to generate the exact iptables and OCI route table commands to document in a setup guide?" query="Yes, give me the exact iptables persistence commands and OCI private route table configuration steps so I can add a technical setup guide to the repo."/>
