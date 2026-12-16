@@ -89,16 +89,15 @@ Completed
 
 [x] Linux NAT Gateway: Persistent net.ipv4.ip_forward=1 and iptables MASQUERADE routing (replacing paid OCI NAT Gateway)
 
+[x] Private Subnet Segmentation: Create private-app-subnet (10.0.2.0/24) with no public IP assignment
+
+[x] Private Route Table: Configure private-rt (0.0.0.0/0 -> Jump Host private IP / VNIC) and validate outbound internet access through the Linux NAT gateway
+
+[x] Zero-Trust Internal Firewalling: Configure private-sec-list / Network Security Groups (NSGs) allowing inbound SSH (22) and HTTP/HTTPS (80/443) strictly from 10.0.0.0/24
+
+[x] Private Management Server (mgmt01): Provision Ubuntu 24.04 LTS in 10.0.2.0/24 accessible via SSH ProxyJump
+
 In Progress
-[ ] Private Subnet Segmentation: Create private-app-subnet (10.0.2.0/24) with no public IP assignment
-
-[ ] Private Route Table: Configure private-rt (0.0.0.0/0 -> Jump Host private IP / VNIC) and validate outbound internet access through the Linux NAT gateway
-
-[ ] Zero-Trust Internal Firewalling: Configure private-sec-list / Network Security Groups (NSGs) allowing inbound SSH (22) and HTTP/HTTPS (80/443) strictly from 10.0.0.0/24
-
-[ ] Private Management Server (mgmt01): Provision Ubuntu 24.04 LTS in 10.0.2.0/24 accessible via SSH ProxyJump
-
-Future Expansion
 [ ] Container & Automation Platform: Deploy Docker and Ansible on mgmt01 for centralized configuration management
 
 [ ] Personal Cloud Storage: Host self-managed private cloud storage (Nextcloud / object-backed storage) on private compute
