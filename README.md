@@ -1,4 +1,4 @@
-# Personal Cloud Storage with Oracle Cloud Infrastructure
+<img width="1707" height="1145" alt="image" src="https://github.com/user-attachments/assets/d8c7049f-04f7-4a06-8f09-ee48586cac98" /># Personal Cloud Storage with Oracle Cloud Infrastructure
 
 A hands-on hybrid cloud and networking lab focused on building private, self-hosted file storage while developing practical Linux administration, cloud networking, security, containerization, and disaster-recovery skills.
 
@@ -20,6 +20,9 @@ The project currently uses two connected environments:
 - A mobile WireGuard peer has also accessed Nextcloud through the OCI hub.
 
 ### Logical network paths
+
+<img width="1707" height="1145" alt="image" src="https://github.com/user-attachments/assets/24828ee0-f341-45f5-8ad7-2939f74a3924" />
+
 
 ```text
                         Internet
