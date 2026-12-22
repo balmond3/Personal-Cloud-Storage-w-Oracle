@@ -1,4 +1,4 @@
-<img width="1707" height="1145" alt="image" src="https://github.com/user-attachments/assets/d8c7049f-04f7-4a06-8f09-ee48586cac98" /># Personal Cloud Storage with Oracle Cloud Infrastructure
+
 
 A hands-on hybrid cloud and networking lab focused on building private, self-hosted file storage while developing practical Linux administration, cloud networking, security, containerization, and disaster-recovery skills.
 
