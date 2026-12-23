@@ -1,0 +1,18 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Developer:
+    - Github:
+        - abbr: GH
+          href: https://github.com/balmond3
+
+- Social:
+    - LinkedIn:
+        - abbr: LI
+          href: https://www.linkedin.com/in/carlos-montilla-49620158/
+
+- Entertainment:
+    - YouTube:
+        - abbr: YT
+          href: https://youtube.com/

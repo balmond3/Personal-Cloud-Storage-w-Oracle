@@ -1,0 +1,7 @@
+- glances:
+    url: http://10.8.0.2:61208
+    version: 4
+    label: Laptop
+    cpu: true
+    mem: true
+    disk: /etc/hostname

@@ -1,0 +1,19 @@
+- Home:
+    - Laptop:
+        description: CPU
+        ping: 10.8.0.2
+        href: http://localhost:8080
+        siteMonitor: http://10.8.0.2:8080
+
+        widget:
+          type: glances
+          url: http://10.8.0.2:61208
+          version: 4
+          metric: sensor:Package id 0
+
+    - SSD:
+        widget:
+          type: glances
+          url: http://10.8.0.2:61208
+          version: 4
+          metric: sensor:Composite
