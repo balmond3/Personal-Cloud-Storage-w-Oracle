@@ -27,3 +27,8 @@
   font-size: 0.85rem !important;
   opacity: 0.85;
 }
+
+/* Make all cards in the same row match the tallest card's height */
+.service-card {
+  height: 100%;
+}

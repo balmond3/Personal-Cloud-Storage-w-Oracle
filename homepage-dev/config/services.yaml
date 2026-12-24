@@ -2,8 +2,8 @@
     - Laptop:
         description: CPU
         ping: 10.8.0.2
-        href: https://scaling-funicular-jw6774pxvqjhv9v-8080.app.github.dev
-        siteMonitor: http://10.8.0.2:8080
+        href: http://40.233.83.217/nextcloud/
+        siteMonitor: http://10.8.0.2:8080/login
 
 
         widget:
@@ -27,3 +27,6 @@
             - field: percent
               label: Battery %
               format: number
+            - field: status
+              label: Status
+              format: text
