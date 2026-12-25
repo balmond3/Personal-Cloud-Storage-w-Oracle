@@ -2,7 +2,7 @@
     - Laptop:
         description: CPU
         ping: 10.8.0.2
-        href: http://40.233.83.217/nextcloud/
+        href: http://10.0.0.25:8080
         siteMonitor: http://10.8.0.2:8080/login
 
 
@@ -11,6 +11,7 @@
           url: http://10.8.0.2:61208
           version: 4
           metric: sensor:Package id 0
+          chart: false
 
     - SSD:
         widget:
@@ -18,6 +19,7 @@
           url: http://10.8.0.2:61208
           version: 4
           metric: sensor:Composite
+          chart: false
 
     - Battery:
         widget:
