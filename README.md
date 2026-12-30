@@ -21,28 +21,11 @@ The project currently uses two connected environments:
 
 ### Logical network paths
 
-<img width="990" height="660" alt="image" src="https://github.com/user-attachments/assets/881628c6-7b82-49a0-92e8-1968d3d78fa7" />
+
+<img width="1305" height="849" alt="image" src="https://github.com/user-attachments/assets/3611f1af-ae45-4e5e-9e2c-2b8f3272963f" />
 
 
 
-
-
-```text
-                        Internet
-                           |
-                 OCI public jump host
-                 SSH bastion / NAT / WireGuard hub
-                    /                  \
-          OCI private subnet        WireGuard tunnel
-                 |                        |
-          Private Ubuntu VM          Linux Mint laptop (home)
-          Docker + Nginx             Docker Compose
-          host :8080 -> :80          Nextcloud + MariaDB + Redis
-                                           |
-                                SSH tunnel over home LAN
-                                           |
-                                  Windows development PC
-```
 
 The OCI Nginx lab and the Linux Mint Nextcloud deployment are **separate workloads**. The OCI private VM is not currently claimed as the Nextcloud host.
 
