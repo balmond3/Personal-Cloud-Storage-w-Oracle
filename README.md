@@ -22,7 +22,8 @@ The project currently uses two connected environments:
 ### Logical network paths
 
 
-<img width="1305" height="849" alt="image" src="https://github.com/user-attachments/assets/3611f1af-ae45-4e5e-9e2c-2b8f3272963f" />
+<img width="1323" height="856" alt="image" src="https://github.com/user-attachments/assets/2209ec0d-f4ba-468e-b3b0-a2483838408f" />
+
 
 
 
