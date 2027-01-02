@@ -36,8 +36,8 @@
     - Network:
       - WRT160N v3:
           icon: mdi-router-wireless
-          href: http://10.8.0.2:8766/router
-          description: Linksys WRT160N v3 Router (via Laptop Relay)
+          href: http://10.0.0.250
+          description: Linksys WRT160N
           widget:
             type: customapi
             url: http://10.8.0.2:8766/router

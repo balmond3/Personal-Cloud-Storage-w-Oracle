@@ -1,3 +1,6 @@
+
+// Update Battery Color
+
 function updateBatteryColor() {
   document.querySelectorAll('.service-block').forEach((block) => {
     const text = block.textContent.toUpperCase();
@@ -23,4 +26,7 @@ function updateBatteryColor() {
 updateBatteryColor();
 const observer = new MutationObserver(updateBatteryColor);
 observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+
+/*                           */
 
