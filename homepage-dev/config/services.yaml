@@ -2,14 +2,16 @@
     - Laptop:
         description: CPU
         ping: 10.8.0.2
-        href: http://localhost:8080
-        siteMonitor: http://10.8.0.2:8080
+        href: http://10.0.0.25:8080
+        siteMonitor: http://10.8.0.2:8080/login
+
 
         widget:
           type: glances
           url: http://10.8.0.2:61208
           version: 4
           metric: sensor:Package id 0
+          chart: false
 
     - SSD:
         widget:
@@ -17,3 +19,33 @@
           url: http://10.8.0.2:61208
           version: 4
           metric: sensor:Composite
+          chart: false
+
+    - Battery:
+        widget:
+          type: customapi
+          url: http://10.8.0.2:8765/battery
+          mappings:
+            - field: percent
+              label: Battery %
+              format: number
+            - field: status
+              label: Status
+              format: text
+
+    - Network:
+      - WRT160N v3:
+          icon: mdi-router-wireless
+          href: http://10.0.0.250
+          description: Linksys WRT160N
+          widget:
+            type: customapi
+            url: http://10.8.0.2:8766/router
+            refreshInterval: 30
+            mappings:
+              - field: up
+                label: Status
+                format: text
+              - field: rtt_ms
+                label: Ping ms
+                format: number

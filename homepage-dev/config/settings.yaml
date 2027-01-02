@@ -12,3 +12,7 @@ providers:
   weatherapi: weatherapiapikey
 
 
+layout:
+  Home:
+    style: row
+    columns: 4
