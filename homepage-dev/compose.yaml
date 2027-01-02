@@ -6,4 +6,4 @@ services:
     volumes:
       - ./config:/app/config
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: localhost:3001
+      HOMEPAGE_ALLOWED_HOSTS: localhost:3001,127.0.0.1:3001
